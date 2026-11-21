@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0E6B5C">
     <title>{% block titulo %}TivoScanea{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'vendor/bootstrap-5.3.8/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/tivoscanea.css' %}">
 </head>
-<body class="bg-body-tertiary">
+<body>
     {% if user.is_authenticated %}
     {% url 'inicio' as url_inicio %}
     {% url 'inventario:lista_productos' as url_productos %}
