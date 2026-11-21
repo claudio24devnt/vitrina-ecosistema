@@ -1,5 +1,97 @@
 /* Ajustes propios sobre Bootstrap 5. Lo demás usa las clases de Bootstrap. */
 
+/*
+ * Colores de marca (2026-11-21, los mismos del merchandising): verde #0E6B5C, naranja
+ * #F2663C y crema #FBF7F0. El verde reemplaza al «success» de Bootstrap, así todas las
+ * pantallas lo toman sin cambiar sus clases. El naranja es sólo acento (franja del menú,
+ * día de mayor venta): sobre blanco no llega al contraste mínimo para texto (WCAG AA), y
+ * no se usa en avisos para no confundirlo con «peligro». Rojo y amarillo siguen siendo los
+ * de Bootstrap: error y advertencia.
+ */
+:root {
+    --ts-verde: #0e6b5c;
+    --ts-verde-oscuro: #0b5649;
+    --ts-verde-hundido: #094a3f;
+    --ts-naranja: #f2663c;
+    --ts-crema: #fbf7f0;
+
+    --bs-success: var(--ts-verde);
+    --bs-success-rgb: 14, 107, 92;
+    --bs-success-text-emphasis: #062b25;
+    --bs-success-bg-subtle: #cfe1de;
+    --bs-success-border-subtle: #9fc4be;
+    --bs-primary: var(--ts-verde);
+    --bs-primary-rgb: 14, 107, 92;
+    --bs-link-color: var(--ts-verde);
+    --bs-link-color-rgb: 14, 107, 92;
+    --bs-link-hover-color: var(--ts-verde-hundido);
+    --bs-link-hover-color-rgb: 9, 74, 63;
+    --bs-focus-ring-color: rgba(14, 107, 92, 0.25);
+}
+
+body {
+    background-color: var(--ts-crema);
+}
+
+.btn-success {
+    --bs-btn-bg: var(--ts-verde);
+    --bs-btn-border-color: var(--ts-verde);
+    --bs-btn-hover-bg: var(--ts-verde-oscuro);
+    --bs-btn-hover-border-color: var(--ts-verde-oscuro);
+    --bs-btn-focus-shadow-rgb: 50, 129, 116;
+    --bs-btn-active-bg: var(--ts-verde-hundido);
+    --bs-btn-active-border-color: var(--ts-verde-hundido);
+    --bs-btn-disabled-bg: var(--ts-verde);
+    --bs-btn-disabled-border-color: var(--ts-verde);
+}
+
+.btn-outline-success {
+    --bs-btn-color: var(--ts-verde);
+    --bs-btn-border-color: var(--ts-verde);
+    --bs-btn-hover-bg: var(--ts-verde);
+    --bs-btn-hover-border-color: var(--ts-verde);
+    --bs-btn-focus-shadow-rgb: 14, 107, 92;
+    --bs-btn-active-bg: var(--ts-verde);
+    --bs-btn-active-border-color: var(--ts-verde);
+    --bs-btn-disabled-color: var(--ts-verde);
+    --bs-btn-disabled-border-color: var(--ts-verde);
+}
+
+/* Bootstrap trae el azul escrito directo en estos componentes: se pasan al verde. */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: #87b5ad;
+    box-shadow: 0 0 0 0.25rem rgba(14, 107, 92, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--ts-verde);
+    border-color: var(--ts-verde);
+}
+
+.pagination {
+    --bs-pagination-color: var(--ts-verde);
+    --bs-pagination-hover-color: var(--ts-verde-hundido);
+    --bs-pagination-focus-color: var(--ts-verde-hundido);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(14, 107, 92, 0.25);
+    --bs-pagination-active-bg: var(--ts-verde);
+    --bs-pagination-active-border-color: var(--ts-verde);
+}
+
+.dropdown-menu {
+    --bs-dropdown-link-active-bg: var(--ts-verde);
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--ts-verde);
+}
+
+/* Menú superior: verde con una franja naranja abajo. */
+.navbar.bg-success {
+    border-bottom: 4px solid var(--ts-naranja);
+}
+
 /* Campo de escaneo: grande y centrado, se ve desde lejos del mesón. */
 .campo-escaneo {
     font-size: 1.6rem;
@@ -73,8 +165,9 @@
     forced-color-adjust: none;
 }
 
+/* El día de mayor venta, en el naranja de la marca (sólo la barra; el número va aparte). */
 .grafico-barra-mayor {
-    background: var(--bs-success-text-emphasis);
+    background: var(--ts-naranja);
 }
 
 .grafico-dia {

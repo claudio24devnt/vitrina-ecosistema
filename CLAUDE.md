@@ -665,6 +665,11 @@ años.
 - Prueba de carga en Azure: `manage.py preparar_almacen_carga` (sólo almacenes de plan
   `carga`, nunca el piloto) + `pruebas_carga/locustfile.py` con `CARGA_EMAIL/CLAVE`.
 - Montos en pantalla con el filtro `pesos` (`{% load formato %}`).
+- **Colores de marca (2026-11-21, los del merchandising):** verde #0E6B5C, naranja #F2663C,
+  crema #FBF7F0, en `:root` de `static/css/tivoscanea.css` (`--ts-*`). El verde redefine el
+  «success»/«primary» de Bootstrap (las plantillas siguen con `btn-success`, `bg-success`); el
+  naranja es sólo acento (franja del menú, barra del día de mayor venta): no da contraste para
+  texto y no se usa en avisos. Rojo y amarillo siguen siendo error y advertencia.
 - Textos en español de Chile con tuteo («Ingresa», «Escribe»), sin voseo.
 - Regla que se mantiene: **toda variación de `stock_actual` pasa por la capa
   de servicios y genera un `movimiento_stock`**.
