@@ -1,5 +1,5 @@
 """
-Aislamiento multi-almacén sobre las diez tablas: ningún almacén puede leer,
+Aislamiento multi-almacén sobre las doce tablas: ningún almacén puede leer,
 contar, modificar ni borrar datos de otro, y una consulta sin del_almacen() falla.
 """
 
@@ -10,6 +10,7 @@ from django.db.models import Count
 
 from apps.almacenes.aislamiento import ConsultaSinAlmacenError
 from apps.almacenes.models import Almacen, FranjaHoraria
+from apps.boletas.models import Caf, DocumentoTributario
 from apps.inventario.models import Categoria, MovimientoStock, Producto
 from apps.reporteria.models import AccesoReporte, Alerta
 from apps.usuarios.models import Usuario
@@ -26,6 +27,8 @@ TABLAS = {
     MovimientoStock: (lambda d: d.movimiento, "cantidad", 99),
     AccesoReporte: (lambda d: d.acceso, "mes_consultado", date(2026, 1, 1)),
     Alerta: (lambda d: d.alerta, "mensaje", "Modificada"),
+    Caf: (lambda d: d.caf, "ref_clave_privada", "modificada"),
+    DocumentoTributario: (lambda d: d.documento, "detalle_estado", "Modificado"),
     FranjaHoraria: (
         lambda d: FranjaHoraria.sin_aislamiento.filter(id_almacen=d.almacen).first(),
         "nombre",
@@ -38,7 +41,7 @@ parametrizar_tablas = pytest.mark.parametrize(
 )
 
 
-def test_cubre_las_diez_tablas():
+def test_cubre_las_doce_tablas():
     assert sorted(m._meta.db_table for m in TABLAS) == sorted(
         [
             "almacen",
@@ -51,6 +54,8 @@ def test_cubre_las_diez_tablas():
             "acceso_reporte",
             "franja_horaria",
             "alerta",
+            "caf",
+            "documento_tributario",
         ]
     )
 

@@ -17,6 +17,13 @@ COLUMNAS = {
         "fecha_alta": ("timestamp with time zone", False),
         "activo": ("boolean", False),
         "hora_limite_anulacion": ("time without time zone", False),
+        "giro": ("character varying(80)", True),
+        "acteco": ("integer", True),
+        "comuna": ("character varying(40)", True),
+        "modelo_emision": ("character varying(20)", True),
+        "fecha_resolucion_sii": ("date", True),
+        "numero_resolucion_sii": ("integer", True),
+        "boleta_habilitada": ("boolean", False),
     },
     "usuario": {
         "id_usuario": ("bigint", False),
@@ -108,6 +115,35 @@ COLUMNAS = {
         "fecha_vista": ("timestamp with time zone", True),
         "id_usuario_vista": ("bigint", True),
     },
+    "caf": {
+        "id_caf": ("bigint", False),
+        "id_almacen": ("bigint", False),
+        "tipo_dte": ("smallint", False),
+        "folio_desde": ("integer", False),
+        "folio_hasta": ("integer", False),
+        "folio_siguiente": ("integer", False),
+        "fecha_autorizacion": ("date", False),
+        "xml_caf": ("text", False),
+        "ref_clave_privada": ("character varying(200)", False),
+        "fecha_carga": ("timestamp with time zone", False),
+    },
+    "documento_tributario": {
+        "id_documento": ("bigint", False),
+        "id_almacen": ("bigint", False),
+        "id_venta": ("bigint", False),
+        "id_caf": ("bigint", False),
+        "tipo_dte": ("smallint", False),
+        "folio": ("integer", False),
+        "fecha_emision": ("timestamp with time zone", False),
+        "monto_total": ("numeric(12,0)", False),
+        "xml_firmado": ("text", False),
+        "estado": ("character varying(20)", False),
+        "track_id": ("character varying(15)", True),
+        "fecha_envio": ("timestamp with time zone", True),
+        "intentos_envio": ("smallint", False),
+        "detalle_estado": ("character varying(300)", True),
+        "id_documento_referencia": ("bigint", True),
+    },
 }
 
 RESTRICCIONES = {
@@ -134,6 +170,23 @@ RESTRICCIONES = {
     "ck_alerta_vista_coherente",
     "uq_alerta",
     "ck_acceso_reporte_periodo",
+    "ck_almacen_modelo_emision",
+    "ck_almacen_acteco",
+    "ck_almacen_numero_resolucion",
+    "ck_almacen_boleta_habilitada",
+    "ck_caf_tipo_dte",
+    "ck_caf_rango",
+    "ck_caf_sin_clave_privada",
+    "uq_caf",
+    "ck_documento_tipo_dte",
+    "ck_documento_estado",
+    "ck_documento_folio",
+    "ck_documento_monto",
+    "ck_documento_intentos",
+    "ck_documento_envio_coherente",
+    "ck_documento_referencia",
+    "uq_documento_folio",
+    "uq_documento_venta_tipo",
 }
 
 INDICES = {
@@ -147,6 +200,9 @@ INDICES = {
     "ix_acceso_almacen_fecha",
     "ix_franja_almacen",
     "ix_alerta_pendientes",
+    "ix_caf_vigente",
+    "ix_documento_pendientes",
+    "ix_documento_caf",
 }
 
 

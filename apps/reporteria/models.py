@@ -71,6 +71,8 @@ class AccesoReporte(ModeloDeAlmacen):
 class TipoAlerta(models.TextChoices):
     STOCK_BAJO = "stock_bajo", "Stock bajo"
     CIERRE_MES = "cierre_mes", "Cierre de mes"
+    # Boleta electrónica (v2): quedan pocos folios autorizados del SII.
+    FOLIOS_BAJOS = "folios_bajos", "Folios bajos"
 
 
 class Alerta(ModeloDeAlmacen):

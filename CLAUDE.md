@@ -84,7 +84,9 @@ producto y del movimiento, motivo del ajuste; aprobado el 2026-10-14), 1.4.4
 producto (descripción y contenido opcionales; aprobado por el autor el 2026-11-15 con
 el pedido de la evaluación 3), `acceso_reporte.tipo_periodo` (reporte por semana, mes
 o año; aprobado por el autor el 2026-11-18) y el costo (`producto.costo` y
-`detalle_venta.costo_unitario`; versión C, aprobada por el autor el 2026-11-19).
+`detalle_venta.costo_unitario`; versión C, aprobada por el autor el 2026-11-19). **v2, boleta
+electrónica del SII (aprobado por el autor el 2026-11-22):** columnas del emisor en `almacen`, tablas
+`caf` y `documento_tributario`, alerta `folios_bajos`; definición en `docs/PLAN_BOLETA_SII.md` §5.
 
 Semántica de `movimiento_stock`: `salida` + `id_venta` = venta; `entrada` +
 `id_venta` = restitución por anulación; `ajuste` = diferencia con signo y motivo.
@@ -270,7 +272,7 @@ Las columnas usan `db_column` explícito para respetar los nombres literales
 
 ### Aislamiento multi-tenant — requisito
 
-- `apps/almacenes/aislamiento.py`: las diez tablas heredan de
+- `apps/almacenes/aislamiento.py`: las doce tablas (diez de la v1 más `caf` y `documento_tributario`) heredan de
   `ModeloAislado`/`ModeloDeAlmacen`. **Toda consulta de la aplicación es
   `Modelo.objects.del_almacen(almacen)...`**; sin eso, `objects` lanza
   `ConsultaSinAlmacenError` (también `filter(id_almacen=...)` a mano).
@@ -671,6 +673,10 @@ años.
   naranja es sólo acento (franja del menú, barra del día de mayor venta): no da contraste para
   texto y no se usa en avisos. Rojo y amarillo siguen siendo error y advertencia.
 - **Responsivo (2026-11-22, rama `1.4.5-responsivo`):** auditado con Playwright de 360 a 1920 px (Chrome y Safari de iPhone). Menú `navbar-expand-xl` (con el del administrador se salía de 768 a 1199 px; el rol del usuario se oculta de 1200 a 1399 px); caja: `.campo-cantidad` con ancho mínimo y «×» en vez de «Quitar» en teléfono; inventario: Editar/Ajustar apilados en teléfono; `.cifra-grande` no se parte (`nowrap`) y los montos llevan `.cifra-monto`, que se achica con el ancho de su tarjeta (`cqi`); tarjetas de montos a todo el ancho en teléfono (reporte y ventas del día).
+- **v1.0 congelada (2026-11-22):** tag `v1.0` sobre `b6e2d19` (lo desplegado). La v2 (boleta electrónica del SII con integración propia) avanza en la rama `2.0-boleta-sii`, sólo en local y en el ambiente de certificación del SII, según `docs/PLAN_BOLETA_SII.md`; nada a `main` antes del 15/12 ni antes de certificar. Arreglos de la v1, en ramas desde `main`. Fase 1 (requisitos con fuente en
+  `docs/BOLETA_SII.md`) y fase 2 (modelo, app `apps/boletas`, XSD oficiales en `apps/boletas/xsd/`)
+  hechas el 2026-11-22. Dependencias aprobadas para la fase 3: sólo `lxml` y `cryptography`. Falta el RUT para certificar (D1 reabierta): bloquea
+  sólo la fase 7.
 - Textos en español de Chile con tuteo («Ingresa», «Escribe»), sin voseo.
 - Regla que se mantiene: **toda variación de `stock_actual` pasa por la capa
   de servicios y genera un `movimiento_stock`**.

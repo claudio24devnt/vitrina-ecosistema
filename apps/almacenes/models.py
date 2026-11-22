@@ -14,6 +14,17 @@ from .aislamiento import ModeloAislado, ModeloDeAlmacen
 ZONA_HORARIA_ALMACEN = ZoneInfo("America/Santiago")
 
 
+class ModeloEmision(models.TextChoices):
+    """
+    Cómo declaró el almacén ante el SII la emisión con pagos electrónicos (Res. Ex. 76/2021).
+    Por defecto el voucher de la tarjeta vale como boleta y sólo efectivo y transferencia
+    llevan boleta electrónica.
+    """
+
+    VOUCHER_EN_TARJETA = "voucher_en_tarjeta", "Boleta sólo en efectivo y transferencia"
+    SIEMPRE_BOLETA = "siempre_boleta", "Boleta en todas las ventas"
+
+
 class Almacen(ModeloAislado):
     id_almacen = models.BigAutoField(primary_key=True, db_column="id_almacen")
     razon_social = models.CharField(max_length=120)
@@ -26,12 +37,56 @@ class Almacen(ModeloAislado):
     # No es el horario de cierre del local.
     hora_limite_anulacion = models.TimeField(default=time(23, 59), db_default=time(23, 59))
 
+    # Boleta electrónica del SII (v2, aprobado por el autor el 2026-11-22). Todo NULL hasta
+    # que el almacén se habilita; habilitado exige los datos del emisor y su autorización.
+    giro = models.CharField(max_length=80, null=True, blank=True)
+    acteco = models.IntegerField(null=True, blank=True)  # código de actividad económica
+    comuna = models.CharField(max_length=40, null=True, blank=True)
+    modelo_emision = models.CharField(
+        max_length=20, choices=ModeloEmision.choices, null=True, blank=True
+    )
+    # Resolución de autorización del SII (va en la carátula de cada envío). En el ambiente
+    # de certificación el número es 0.
+    fecha_resolucion_sii = models.DateField(null=True, blank=True)
+    numero_resolucion_sii = models.IntegerField(null=True, blank=True)
+    boleta_habilitada = models.BooleanField(default=False, db_default=False)
+
     class Meta:
         db_table = "almacen"
         default_manager_name = "sin_aislamiento"
         verbose_name = "almacén"
         verbose_name_plural = "almacenes"
-        constraints = [models.UniqueConstraint(fields=["rut"], name="uq_almacen_rut")]
+        constraints = [
+            models.UniqueConstraint(fields=["rut"], name="uq_almacen_rut"),
+            models.CheckConstraint(
+                condition=Q(modelo_emision__isnull=True)
+                | Q(modelo_emision__in=ModeloEmision.values),
+                name="ck_almacen_modelo_emision",
+            ),
+            models.CheckConstraint(
+                condition=Q(acteco__isnull=True) | Q(acteco__gt=0),
+                name="ck_almacen_acteco",
+            ),
+            models.CheckConstraint(
+                condition=Q(numero_resolucion_sii__isnull=True)
+                | Q(numero_resolucion_sii__gte=0),
+                name="ck_almacen_numero_resolucion",
+            ),
+            # Habilitado => están todos los datos que exige el encabezado de la boleta.
+            models.CheckConstraint(
+                condition=Q(boleta_habilitada=False)
+                | Q(
+                    direccion__isnull=False,
+                    giro__isnull=False,
+                    acteco__isnull=False,
+                    comuna__isnull=False,
+                    modelo_emision__isnull=False,
+                    fecha_resolucion_sii__isnull=False,
+                    numero_resolucion_sii__isnull=False,
+                ),
+                name="ck_almacen_boleta_habilitada",
+            ),
+        ]
 
     def __str__(self):
         return self.razon_social

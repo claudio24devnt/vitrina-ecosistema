@@ -11,6 +11,7 @@ import pytest
 
 from apps.almacenes.models import Almacen
 from apps.almacenes.servicios import crear_almacen
+from apps.boletas.models import Caf, DocumentoTributario, TipoDTE
 from apps.inventario.models import Categoria, MovimientoStock, Producto, TipoMovimiento
 from apps.reporteria.models import AccesoReporte, Alerta, TipoAlerta
 from apps.usuarios.models import RolUsuario, Usuario
@@ -29,6 +30,8 @@ class DatosAlmacen:
     movimiento: MovimientoStock
     acceso: AccesoReporte
     alerta: Alerta
+    caf: Caf
+    documento: DocumentoTributario
 
 
 def poblar_almacen(sufijo, rut):
@@ -78,6 +81,24 @@ def poblar_almacen(sufijo, rut):
     alerta = Alerta.objects.del_almacen(almacen).create(
         tipo=TipoAlerta.STOCK_BAJO, fecha_referencia=date(2026, 9, 30), mensaje="Ficticia"
     )
+    # CAF y boleta FICTICIOS: no los emitió el SII ni tienen validez tributaria.
+    caf = Caf.objects.del_almacen(almacen).create(
+        tipo_dte=TipoDTE.BOLETA,
+        folio_desde=1,
+        folio_hasta=100,
+        folio_siguiente=2,
+        fecha_autorizacion=date(2026, 9, 1),
+        xml_caf='<AUTORIZACION><CAF version="1.0">ficticio</CAF></AUTORIZACION>',
+        ref_clave_privada=f"caf-ficticio-{sufijo.lower()}",
+    )
+    documento = DocumentoTributario.objects.del_almacen(almacen).create(
+        id_venta=venta,
+        id_caf=caf,
+        tipo_dte=TipoDTE.BOLETA,
+        folio=1,
+        monto_total=Decimal("2000"),
+        xml_firmado="<DTE>ficticio</DTE>",
+    )
     return DatosAlmacen(
         almacen,
         admin,
@@ -89,6 +110,8 @@ def poblar_almacen(sufijo, rut):
         movimiento,
         acceso,
         alerta,
+        caf,
+        documento,
     )
 
 
