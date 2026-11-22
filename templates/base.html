@@ -20,7 +20,7 @@
     {% url 'reporteria:reporte_mensual' as url_reporte %}
     {% url 'reporteria:indicadores' as url_indicadores %}
     {% url 'almacenes:plataforma' as url_plataforma %}
-    <nav class="navbar navbar-expand-md navbar-dark bg-success mb-4">
+    <nav class="navbar navbar-expand-xl navbar-dark bg-success mb-4">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ url_inicio }}">TivoScanea</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -77,7 +77,7 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle text-nowrap" href="#" role="button"
                            data-bs-toggle="dropdown" aria-expanded="false">
-                            {{ user.nombre }} <span class="small opacity-75">· {{ user.get_rol_display }}</span>
+                            {{ user.nombre }} <span class="small opacity-75 d-xl-none d-xxl-inline">· {{ user.get_rol_display }}</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="{% url 'usuarios:cambiar_contrasena' %}">Mi contraseña</a></li>

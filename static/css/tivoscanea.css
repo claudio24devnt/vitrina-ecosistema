@@ -105,10 +105,31 @@ body {
     font-size: 1.25rem;
 }
 
+/* Cifra grande: nunca se parte («$3.143.» arriba y «990» abajo). */
 .cifra-grande {
     font-size: 2.25rem;
     font-weight: 700;
     line-height: 1;
+    white-space: nowrap;
+}
+
+/*
+ * Montos en pesos («$3.143.990»): son largos, así que se achican según el ancho de su
+ * tarjeta (unidades cqi) para caber sin partirse. Las cantidades cortas no lo necesitan.
+ * Sin soporte de :has, cqi se mide contra la pantalla: igual se achica en el teléfono.
+ */
+.card-body:has(.cifra-monto) {
+    container-type: inline-size;
+}
+
+.cifra-grande.cifra-monto {
+    font-size: clamp(1.25rem, 15cqi, 2.25rem);
+}
+
+/* Caja: el campo de cantidad no se aplasta en el teléfono (antes quedaba en 21 px). */
+.campo-cantidad {
+    min-width: 3rem;
+    max-width: 4.5rem;
 }
 
 /* Gráfico del reporte: lo vendido cada día. Barras en HTML, sin librerías de gráficos. */
