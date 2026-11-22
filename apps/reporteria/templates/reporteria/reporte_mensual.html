@@ -39,17 +39,17 @@
 {% endif %}
 
 <div class="row g-3 mb-4">
-    <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body">
+    <div class="col-12 col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body">
         <div class="small text-secondary">Ventas</div><div class="cifra-grande">{{ reporte.cantidad_ventas }}</div>
     </div></div></div>
-    <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body">
-        <div class="small text-secondary">Total vendido</div><div class="cifra-grande">{{ reporte.monto_total|pesos }}</div>
+    <div class="col-12 col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body">
+        <div class="small text-secondary">Total vendido</div><div class="cifra-grande cifra-monto">{{ reporte.monto_total|pesos }}</div>
     </div></div></div>
-    <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body">
-        <div class="small text-secondary">Venta promedio</div><div class="cifra-grande">{{ reporte.ticket_promedio|pesos }}</div>
+    <div class="col-12 col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body">
+        <div class="small text-secondary">Venta promedio</div><div class="cifra-grande cifra-monto">{{ reporte.ticket_promedio|pesos }}</div>
         <div class="small text-secondary">{{ reporte.unidades }} unidad{{ reporte.unidades|pluralize:"es" }} en total</div>
     </div></div></div>
-    <div class="col-6 col-md-3"><div class="card h-100"><div class="card-body">
+    <div class="col-12 col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body">
         <div class="small text-secondary">{{ reporte.periodo.frente_al_anterior }}</div>
         {% if reporte.motivo_sin_comparacion %}
         <p class="mb-0 small">{{ reporte.motivo_sin_comparacion }}</p>
@@ -70,19 +70,19 @@
     </div>
     {% else %}
     <div class="row g-3">
-        <div class="col-6 col-md-4"><div class="card h-100"><div class="card-body">
+        <div class="col-12 col-sm-6 col-md-4"><div class="card h-100"><div class="card-body">
             <div class="small text-secondary">Ganancia</div>
-            <div class="cifra-grande{% if g.monto < 0 %} text-danger{% endif %}">{{ g.monto|pesos }}</div>
+            <div class="cifra-grande cifra-monto{% if g.monto < 0 %} text-danger{% endif %}">{{ g.monto|pesos }}</div>
             <div class="small text-secondary">Lo vendido menos lo que costó</div>
         </div></div></div>
-        <div class="col-6 col-md-4"><div class="card h-100"><div class="card-body">
+        <div class="col-12 col-sm-6 col-md-4"><div class="card h-100"><div class="card-body">
             <div class="small text-secondary">Margen</div>
             <div class="cifra-grande{% if g.margen < 0 %} text-danger{% endif %}">{{ g.margen|porcentaje }}</div>
             <div class="small text-secondary">De cada $100 vendidos</div>
         </div></div></div>
         <div class="col-12 col-md-4"><div class="card h-100"><div class="card-body">
             <div class="small text-secondary">Costo de lo vendido</div>
-            <div class="cifra-grande">{{ g.costo|pesos }}</div>
+            <div class="cifra-grande cifra-monto">{{ g.costo|pesos }}</div>
         </div></div></div>
     </div>
     {% if not g.completa %}

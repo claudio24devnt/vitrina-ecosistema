@@ -62,7 +62,7 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-baseline mb-3">
                     <span class="fs-5">Total</span>
-                    <span id="total" class="cifra-grande">$0</span>
+                    <span id="total" class="cifra-grande cifra-monto">$0</span>
                 </div>
 
                 <fieldset class="mb-3">
@@ -109,12 +109,12 @@
         <td class="text-center">
             <div class="input-group input-group-sm justify-content-center flex-nowrap">
                 <button type="button" class="btn btn-outline-secondary" data-accion="menos" aria-label="Una unidad menos">−</button>
-                <input type="number" class="form-control text-center" style="max-width: 4.5rem" min="1" max="9999" data-campo="cantidad" aria-label="Cantidad">
+                <input type="number" class="form-control text-center campo-cantidad" min="1" max="9999" data-campo="cantidad" aria-label="Cantidad">
                 <button type="button" class="btn btn-outline-secondary" data-accion="mas" aria-label="Una unidad más">+</button>
             </div>
         </td>
         <td class="text-end fw-semibold" data-campo="subtotal"></td>
-        <td class="text-end"><button type="button" class="btn btn-sm btn-outline-danger" data-accion="quitar">Quitar</button></td>
+        <td class="text-end"><button type="button" class="btn btn-sm btn-outline-danger" data-accion="quitar" aria-label="Quitar"><span class="d-none d-sm-inline">Quitar</span><span class="d-sm-none" aria-hidden="true">×</span></button></td>
     </tr>
 </template>
 {% endblock %}

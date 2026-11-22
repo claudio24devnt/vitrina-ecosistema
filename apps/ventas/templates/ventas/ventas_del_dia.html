@@ -13,13 +13,13 @@
 </div>
 
 <div class="row g-3 mb-3">
-    <div class="col-4"><div class="card"><div class="card-body">
+    <div class="col-6 col-md-4"><div class="card h-100"><div class="card-body">
         <div class="small text-secondary">Ventas</div><div class="cifra-grande">{{ resumen.cantidad }}</div>
     </div></div></div>
-    <div class="col-4"><div class="card"><div class="card-body">
-        <div class="small text-secondary">Total vendido</div><div class="cifra-grande">{{ resumen.total|default:0|pesos }}</div>
+    <div class="col-12 col-md-4 order-first order-md-0"><div class="card h-100"><div class="card-body">
+        <div class="small text-secondary">Total vendido</div><div class="cifra-grande cifra-monto">{{ resumen.total|default:0|pesos }}</div>
     </div></div></div>
-    <div class="col-4"><div class="card"><div class="card-body">
+    <div class="col-6 col-md-4"><div class="card h-100"><div class="card-body">
         <div class="small text-secondary">Anuladas</div><div class="cifra-grande">{{ resumen.anuladas }}</div>
     </div></div></div>
 </div>

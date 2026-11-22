@@ -46,7 +46,7 @@ puede ver ni tocar productos, ventas o usuarios de otro almacén.
 
 ## 3. Pantallas
 
-Todas usan Bootstrap 5 y funcionan en computador y celular. Colores de la marca (los del merchandising): verde #0E6B5C en el menú y los botones principales, una franja naranja #F2663C bajo el menú, fondo crema #FBF7F0; el naranja también marca el día de mayor venta en el gráfico del reporte. Rojo y amarillo quedan para errores y advertencias. Menú superior verde; a la derecha, el nombre del usuario abre «Mi contraseña» y «Salir». Al enviar un formulario, el botón muestra «Procesando…» y los toques repetidos se ignoran (no se envía dos veces).
+Todas usan Bootstrap 5 y funcionan en computador, tablet y celular (revisado de 360 a 1920 px de ancho): bajo 1200 px el menú se recoge en el botón ☰; en el celular, la caja muestra «×» en vez de «Quitar», Editar y Ajustar del inventario van uno sobre otro y las tarjetas con montos del reporte ocupan todo el ancho. Colores de la marca (los del merchandising): verde #0E6B5C en el menú y los botones principales, una franja naranja #F2663C bajo el menú, fondo crema #FBF7F0; el naranja también marca el día de mayor venta en el gráfico del reporte. Rojo y amarillo quedan para errores y advertencias. Menú superior verde; a la derecha, el nombre del usuario abre «Mi contraseña» y «Salir». Al enviar un formulario, el botón muestra «Procesando…» y los toques repetidos se ignoran (no se envía dos veces).
 
 ### Para todos (con sesión)
 

@@ -670,6 +670,7 @@ años.
   «success»/«primary» de Bootstrap (las plantillas siguen con `btn-success`, `bg-success`); el
   naranja es sólo acento (franja del menú, barra del día de mayor venta): no da contraste para
   texto y no se usa en avisos. Rojo y amarillo siguen siendo error y advertencia.
+- **Responsivo (2026-11-22, rama `1.4.5-responsivo`):** auditado con Playwright de 360 a 1920 px (Chrome y Safari de iPhone). Menú `navbar-expand-xl` (con el del administrador se salía de 768 a 1199 px; el rol del usuario se oculta de 1200 a 1399 px); caja: `.campo-cantidad` con ancho mínimo y «×» en vez de «Quitar» en teléfono; inventario: Editar/Ajustar apilados en teléfono; `.cifra-grande` no se parte (`nowrap`) y los montos llevan `.cifra-monto`, que se achica con el ancho de su tarjeta (`cqi`); tarjetas de montos a todo el ancho en teléfono (reporte y ventas del día).
 - Textos en español de Chile con tuteo («Ingresa», «Escribe»), sin voseo.
 - Regla que se mantiene: **toda variación de `stock_actual` pasa por la capa
   de servicios y genera un `movimiento_stock`**.
