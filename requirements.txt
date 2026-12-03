@@ -11,3 +11,8 @@ django-environ==0.14.0
 gunicorn==26.2.0
 # Estáticos servidos por la propia aplicación, comprimidos y con caché larga.
 whitenoise==6.12.0
+# Boleta electrónica del SII (v2, aprobadas por el autor el 2026-11-22; ver docs/BOLETA_SII.md §7):
+# XML, canonicalización C14N y validación contra los XSD oficiales.
+lxml==6.1.3
+# Certificado .pfx, firma RSA-SHA1 del timbre y de la firma XMLDSig (el SII exige SHA-1).
+cryptography==50.0.2
